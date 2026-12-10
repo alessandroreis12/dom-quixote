@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dom Quixote: guia de leitura ilustrado</title>
+<meta name="claude:search" content="Guia visual e interativo para ler Dom Quixote, com gravuras de Gustave Doré. Percurso por episódios com perguntas de reflexão, marcação de progresso, plano de leitura, personagens e temas, além da série de desenhos de Portinari.">
+<style>
+:root{--bg:#f3ede0;--card:#fbf7ee;--ink:#231d16;--mut:#6d6253;--ac:#9a3b1f;--line:#d8cdb8}
+@media(prefers-color-scheme:dark){:root{--bg:#17130f;--card:#221c16;--ink:#ece3d2;--mut:#a99d89;--ac:#e08a62;--line:#3b3228}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:0 16px 60px}h1,h2,h3{line-height:1.15;margin:0 0 8px}h2{font-size:1.7rem;margin-top:44px}
+a{color:var(--ac)}button,select{font:inherit;color:inherit}button{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>header{text-align:center;padding-top:28px}header h1{font-size:2.8rem;font-style:italic}header img{border:1px solid var(--line);margin:16px 0 6px}small,.cap{color:var(--mut);font-size:.88rem}</style>
+<header>
+<h1>Dom Quixote</h1>
+<p>Um guia para ler, ver e entender o romance de Cervantes<br><small>Parte I (1605) · Parte II (1615) · gravuras de Gustave Doré (1863)</small></p>
+<img src="p008.jpg" alt="Dom Quixote parte sozinho a cavalo sob um céu cheio de visões">
+<div class="cap">A primeira saída: um homem, uma lança e um céu povoado de livros.</div>
+</header>
+
+<style>.dicas{padding-left:20px}.dicas li{margin-bottom:6px}</style>
+<h2>Antes de começar</h2>
+<ul class="dicas">
+<li><b>É um livro cômico.</b> Pode rir. A tristeza vem aos poucos, e pesa mais por causa disso.</li>
+<li><b>Não precisa correr.</b> Os capítulos são curtos e funcionam como episódios.</li>
+<li><b>As histórias intercaladas</b> da Parte I (como o “Curioso impertinente”) podem parecer desvios. Se travar, leia em diagonal e volte depois.</li>
+<li><b>A Parte II muda o jogo:</b> os personagens já sabem que viraram livro.</li>
+<li><b>Edições:</b> Sérgio Molina (Editora 34, bilíngue) ou Ernani Ssó (Penguin-Companhia). Para ler de graça, a tradução dos viscondes de Castilho e Azevedo está em domínio público.</li>
+</ul>
+
+<style>
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.barra{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--ac)}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0}article .z{border:0;padding:0;border-radius:0;width:100%;background:none;cursor:zoom-in}
+article div.t{padding:14px 16px 16px}.onde{color:var(--ac);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}article details{margin:8px 0;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:700}
+</style>
+<h2>O percurso, episódio por episódio</h2>
+<p>Toque na gravura para ampliar. “O que acontece” fica fechado para você escolher se quer saber antes. Marque o que já leu.</p>
+<div class="filtros" id="f"></div>
+<div class="barra"><i id="bar"></i></div><small id="prog" aria-live="polite"></small>
+<div id="lista"></div>
+
+<style>.plano{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.plano input{width:100%;accent-color:var(--ac)}#res{font-size:1.2rem}</style>
+<h2>Seu plano de leitura</h2>
+<div class="plano">
+<label for="r">Capítulos por dia de leitura: <b id="n">2</b></label><input id="r" type="range" min="1" max="6" value="2">
+<label for="d">Dias por semana: <b id="m">5</b></label><input id="d" type="range" min="1" max="7" value="5">
+<p id="res" aria-live="polite"></p>
+<small>São 126 capítulos: 52 na Parte I e 74 na Parte II.</small>
+</div>
+
+<style>.chips{display:flex;flex-wrap:wrap;gap:8px}#quem{background:var(--card);border-left:4px solid var(--ac);padding:12px 16px;min-height:110px}</style>
+<h2>Quem é quem</h2>
+<div class="chips" id="p"></div>
+<p id="quem" aria-live="polite"></p>
+
+<h2>Quatro chaves para entender</h2>
+<details><summary>Ler e enlouquecer</summary><p>Quixote leva os romances de cavalaria ao pé da letra. A pergunta não é só se ele é louco, mas o que as histórias que consumimos fazem conosco.</p></details>
+<details><summary>Realidade e encantamento</summary><p>Quando o mundo não combina com o ideal, a culpa é dos “encantadores”. Repare em quem tem esse tipo de explicação, e quando.</p></details>
+<details><summary>Quixotização de Sancho, sanchificação de Quixote</summary><p>Os dois conversam tanto que um vai pegando o jeito do outro. É o coração do livro.</p></details>
+<details><summary>Autor, livro e leitor</summary><p>Há um narrador, um historiador mouro (Cide Hamete Benengeli), um tradutor e, na Parte II, leitores da Parte I. Desconfie de todos com bom humor.</p></details>
+
+<h2>E o Quixote de Portinari?</h2>
+<p>Em 1956, Portinari fez 21 desenhos a lápis de cor sobre o romance, encomendados pelo editor José Olympio. Saíram em livro depois da morte do pintor, com 21 poemas de Carlos Drummond de Andrade. Os originais pertencem aos Museus Castro Maya.</p>
+<p>Eles <b>ainda não estão em domínio público</b> no Brasil: a proteção vai até o fim de 2032 (e os poemas de Drummond, por mais tempo). Por isso este guia não os reproduz. Veja-os nas fontes oficiais:</p>
+<ul>
+<li><a href="https://artsandculture.google.com/exhibit/GgIyzW-FajO7Kg" target="_blank" rel="noopener">Exposição virtual do Projeto Portinari (Google Arts &amp; Culture)</a></li>
+<li><a href="https://portinari.org.br/en/archive/artwork/20501/serie-d-quixote" target="_blank" rel="noopener">Série D. Quixote no acervo do Projeto Portinari</a></li>
+</ul>
+<p><small>Exercício: depois de ler os moinhos, compare o desenho de Portinari com a gravura de Doré. O que a cor faz que o preto e branco não faz?</small></p>
+<p><small>Gravuras: Gustave Doré (1832–1883), domínio público; digitalizações obtidas do repositório divyaranjan1905/gustave-dore-don-quixote.</small></p>
+</main>
+
+<style>dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width:100vw;height:100vh}dialog div{width:100%;height:100%;overflow:auto;display:flex}dialog img{margin:auto;width:auto;max-width:100%;max-height:100%;cursor:zoom-out}</style>
+<dialog id="zoom" aria-label="Gravura ampliada"><div><img id="zi" alt=""></div></dialog>
+<script>
+const E=[
+[1,'p003','I · cap. 1','Os livros tomam a cabeça','Um fidalgo da Mancha lê tantos romances de cavalaria que decide virar cavaleiro andante.','Os monstros e donzelas em volta da poltrona: tudo o que ele vai “ver” lá fora já está aqui.','Que histórias moldam o jeito como você enxerga o mundo?',0],
+[1,'p010','I · caps. 2–3','A vigília das armas','Numa estalagem que toma por castelo, ele vela as armas ao luar e é “armado cavaleiro” pelo estalajadeiro.','A solenidade dele contra a zombaria dos outros.','É possível levar a sério algo que todos acham ridículo?',0],
+[1,'p019','I · cap. 4','O menino Andrés','Quixote manda um lavrador parar de açoitar o criado, confia na palavra do homem e vai embora. O castigo continua pior.','A boa intenção que não fica para ver o resultado.','Quando ajudar sem acompanhar pode piorar as coisas?',0],
+[1,'c08b','I · cap. 8','Os moinhos de vento','Contra o aviso de Sancho, ele ataca “gigantes” e é lançado ao chão pelas pás.','O movimento diagonal da gravura. A cena ocupa poucas páginas, apesar da fama.','Depois da queda, como ele explica o erro? E você, como explica os seus?',1],
+[1,'c11b','I · cap. 11','A Idade de Ouro','Entre cabreiros, à noite, ele faz um discurso sobre um tempo sem “teu” nem “meu”.','Aqui o louco fala com beleza e juízo.','O que há de verdadeiro no sonho dele?',0],
+[1,'c16d','I · cap. 17','Sancho pelos ares','Na saída da estalagem, sem pagar a conta, Sancho é manteado: jogado para o alto numa manta. O amo assiste do outro lado do muro.','O contraste entre o cavaleiro imóvel e o escudeiro voando.','Quem paga a conta das fantasias de quem?',0],
+[1,'c17b','I · cap. 18','O exército de ovelhas','Dois rebanhos viram dois exércitos, com nomes e brasões inventados na hora.','A poeira: ela esconde e também alimenta a imaginação.','O que enxergamos quando não dá para ver direito?',1],
+[1,'c22b','I · cap. 22','Os galeotes','Ele liberta condenados às galés, que em seguida o apedrejam.','Liberdade e justiça entram em choque, sem resposta fácil.','Ele fez bem?',0],
+[1,'c25b','I · caps. 25–26','Penitência na Serra Morena','Imitando heróis dos livros, resolve “enlouquecer” de amor por Dulcineia.','Um louco que decide como será sua loucura.','Quanto dele é delírio e quanto é teatro?',0],
+[1,'c47b','I · caps. 46–47','A volta na jaula','O padre e o barbeiro o convencem de que está encantado e o levam para casa enjaulado.','O olhar dele atrás das grades. O riso fica desconfortável.','Os “sensatos” agem melhor que ele?',0],
+[2,'p10b','II · cap. 10','Dulcineia encantada','Sancho apresenta uma camponesa como se fosse Dulcineia. Desta vez Quixote vê só a camponesa.','Os papéis se invertem: Sancho fabrica a ilusão.','O que acontece quando alguém usa a sua fé contra você?',0],
+[2,'p12b','II · caps. 12–14','O Cavaleiro dos Espelhos','Um cavaleiro o desafia à noite. É o bacharel Sansão Carrasco, num plano para levá-lo para casa. O plano falha.','A escuridão e o disfarce.','Dá para curar alguém entrando no jogo dele?',0],
+[2,'p17a','II · cap. 17','A aventura dos leões','Ele manda abrir a jaula. O leão olha, vira as costas e se deita.','Desta vez o perigo é real, e a coragem também.','Coragem sem prudência ainda é virtude?',0],
+[2,'p22e','II · caps. 22–23','A cova de Montesinos','Desce amarrado a uma corda e volta contando maravilhas. Nem o narrador garante que seja verdade.','O corpo pequeno suspenso no escuro.','Ele sonhou, inventou ou acreditou?',0],
+[2,'p42a','II · cap. 41','O voo de Clavilenho','Os duques os fazem montar, vendados, um cavalo de madeira que “voa”.','O céu de Doré mostra o voo que não houve.','Quem é mais tolo: o enganado ou quem monta um circo para enganar?',1],
+[2,'p45b','II · caps. 45–53','Sancho governador','Dado como brincadeira, o governo revela um juiz esperto. Depois ele renuncia.','O homem simples no meio da pompa.','O que Sancho sabe que os poderosos esqueceram?',0],
+[2,'p58c','II · cap. 58','Atropelado pelos touros','Ele se planta na estrada para defender uma causa e é pisoteado por uma manada.','O ideal contra o peso bruto do mundo.','Note como o cansaço dele cresce daqui em diante.',0],
+[2,'p64b','II · cap. 64','O Cavaleiro da Branca Lua','Derrotado na praia de Barcelona, precisa voltar para casa por um ano.','Mesmo vencido, ele não nega Dulcineia.','O que você não negaria, mesmo perdendo?',0],
+[2,'p74b','II · cap. 74','Alonso Quijano, o Bom','Em casa, doente, recupera o juízo, rejeita os livros de cavalaria e morre. Sancho pede que ele se levante.','Quem agora quer continuar a aventura.','O final é uma cura, uma conversão ou uma perda?',0]];
+const $=i=>document.getElementById(i);
+let lidos=[];try{lidos=JSON.parse(localStorage.getItem('dq-lidos'))||[]}catch(e){}
+const pinta=b=>{const on=lidos.includes(b.dataset.id);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Lido':'Marcar como lido'};
+function prog(){const n=E.filter(e=>lidos.includes(e[1])).length;$('bar').style.width=n/E.length*100+'%';$('prog').textContent=n+' de '+E.length+' episódios lidos'}
+for(const[parte,id,onde,t,faz,olhe,perg,port]of E){
+const a=document.createElement('article');a.dataset.p=parte;
+a.innerHTML=`<button class="z" aria-label="Ampliar: ${t}"><img loading="lazy" src="${id}.jpg" alt="Gravura de Doré: ${t}"></button><div class="t"><div class="onde">Parte ${onde}</div><h3>${t}</h3><details><summary>O que acontece</summary><p>${faz}</p></details><p><b>Repare:</b> ${olhe}</p><p><b>Pense:</b> ${perg}</p>${port?'<p><small>Portinari também desenhou este episódio: <a target="_blank" rel="noopener" href="https://artsandculture.google.com/exhibit/GgIyzW-FajO7Kg">ver na exposição</a>.</small></p>':''}<button class="l" data-id="${id}"></button></div>`;
+$('lista').append(a);
+a.querySelector('.z').onclick=()=>{$('zi').src=''+id+'.jpg';$('zi').alt=t;$('zoom').showModal()};
+const l=a.querySelector('.l');pinta(l);l.onclick=()=>{lidos=lidos.includes(id)?lidos.filter(x=>x!==id):[...lidos,id];try{localStorage.setItem('dq-lidos',JSON.stringify(lidos))}catch(e){}pinta(l);prog()}}
+prog();$('zoom').onclick=()=>$('zoom').close();
+function chips(el,nomes,fn){nomes.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));fn(i)};el.append(b)});el.firstChild.click()}
+chips($('f'),['Tudo','Parte I','Parte II'],i=>document.querySelectorAll('article').forEach(a=>a.hidden=i&&a.dataset.p!=i));
+const P=[['Dom Quixote','Alonso Quijano, fidalgo de uns cinquenta anos que se reinventa como cavaleiro. Ridículo e nobre ao mesmo tempo.'],['Sancho Pança','Lavrador e escudeiro. Fala por provérbios, quer uma ilha para governar e fica por afeto.'],['Dulcineia','Dama ideal criada a partir de Aldonza Lorenzo, camponesa da região. Quase nunca é vista, mas move tudo.'],['Rocinante','O cavalo magro que ele julga superior a todos. O burro de Sancho é o ruço.'],['Padre e barbeiro','Amigos da aldeia. Queimam livros e armam planos para trazê-lo de volta.'],['Sansão Carrasco','Bacharel brincalhão da Parte II, que se disfarça de cavaleiro para vencê-lo.'],['Os duques','Leitores da Parte I que transformam os dois em diversão, na Parte II.']];
+chips($('p'),P.map(x=>x[0]),i=>$('quem').textContent=P[i][1]);
+function plano(){const n=+$('r').value,d=+$('d').value,dias=Math.ceil(126/n),sem=Math.ceil(dias/d);$('n').textContent=n;$('m').textContent=d;$('res').textContent=`Você termina em ${dias} dias de leitura, cerca de ${sem} semanas.`}
+$('r').oninput=$('d').oninput=plano;plano();
+</script>
+</body>
+</html>
